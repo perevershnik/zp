@@ -203,84 +203,187 @@ input:checked + .slider:before { transform: translateX(24px); }
 #qrContainer .qr-label {display:none!important;}
 #uuidBox input, #uuidBox button {height:40px;}
 #uuidBox button {display:flex; align-items:center; justify-content:center;}
+
+.results-box{
+  margin-top:15px;
+  background:rgba(255,255,255,0.55);
+  border-radius:14px;
+  padding:12px;
+}
+.result{
+  display:grid !important;
+  grid-template-columns:minmax(0,1fr) auto;
+  justify-content:space-between;
+  align-items:center;
+  text-align:left !important;
+  font-size:0.95rem !important;
+  font-weight:600;
+  margin:0 !important;
+  padding:8px 0;
+  border-bottom:1px solid rgba(0,0,0,0.08);
+}
+.result:last-child{
+  border-bottom:none;
+}
+#totalNet{display:none !important;}
+#totalGross{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:center!important;
+  min-height:110px!important;
+  text-align:center!important;
+  padding:18px!important;
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:24px!important;
+  line-height:1.2!important;
+}
+@media (max-width:480px){
+  .result{
+    font-size:0.88rem !important;
+  }
+}
+
+
+
+/* ===== APPLE VISIONOS GLASS THEME ===== */
+body{
+  font-family:'Manrope',sans-serif!important;
+  background:
+    radial-gradient(circle at 20% 20%, #2d4fff22, transparent 35%),
+    radial-gradient(circle at 80% 30%, #00d4ff22, transparent 35%),
+    radial-gradient(circle at 50% 100%, #ffffff08, transparent 50%),
+    #0a0c12 !important;
+  color:#fff!important;
+  padding:20px!important;
+}
+
+.menu,.container,.updates{
+  max-width:400px!important;
+  padding:12px 16px!important;
+  background:rgba(255,255,255,0.04)!important;
+  border:1px solid rgba(255,255,255,0.05)!important;
+  backdrop-filter:blur(20px)!important;
+  margin-top:12px!important;
+}
+
+.menu h1,.container h1,.updates h2,label{
+  color:#fff!important;
+}
+
+.menu button,.calc-btn{
+  background:rgba(255,255,255,.08)!important;
+  border:1px solid rgba(255,255,255,.15)!important;
+  color:#fff!important;
+  border-radius:18px!important;
+  min-height:60px;
+  font-weight:700!important;
+}
+
+.menu button:hover,.calc-btn:hover{
+  transform:translateY(-2px);
+  background:rgba(255,255,255,.15)!important;
+  box-shadow:0 10px 25px rgba(255,255,255,.08)!important;
+}
+
+input,select{
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  color:#fff!important;
+  border-radius:16px!important;
+}
+
+input:focus,select:focus{
+  border-color:#8fd3ff!important;
+  box-shadow:0 0 0 4px rgba(143,211,255,.15)!important;
+}
+
+.results-box{
+  background:rgba(255,255,255,.05)!important;
+  border:1px solid rgba(255,255,255,.08)!important;
+  border-radius:24px!important;
+}
+
+.result{
+  color:#f3f4f6!important;
+  border-bottom:1px solid rgba(255,255,255,.08)!important;
+}
+
+#totalGross{
+  display:flex!important;
+  justify-content:center!important;
+  align-items:center!important;
+  min-height:120px!important;
+  font-size:2.3rem!important;
+  font-weight:800!important;
+  color:#fff!important;
+  background:rgba(255,255,255,.06)!important;
+  border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:24px!important;
+}
+
+.footer{
+  color:rgba(255,255,255,.5)!important;
+}
+
+
+#qrContainer{
+  background:rgba(255,255,255,.08);
+  border-radius:24px;
+  padding:20px;
+  margin-top:16px;
+}
+
+#qrContainer canvas,
+#qrContainer img{
+  background:#ffffff !important;
+  padding:18px;
+  border-radius:18px;
+  box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 <body>
 
 <!-- Меню -->
 <div class="menu" id="menu">
-  <h1>📋 МЕНЮ</h1>
+  <h1>🚀 Меню</h1>
   <button id="btnZP">💼 Розрахунок зарплати</button>
   <button id="btnQR">📱 QR-коди комірок</button>
 </div>
 
 <!-- Блок "Що нового" -->
 <div class="updates">
-  <h2>🆕 Що нового (v2.1)</h2>
+  <h2>🆕 Що нового v2.2</h2>
   <ul>
-    <li>Додано QR-коди для нових комірок</li>
+    <li>Оновлено калькулятор</li>
+    <li>Оновлено дизайн</li>
   </ul>
 </div>
 
 <!-- Калькулятор -->
 <div class="container hidden" id="calculator">
   <h1>💼 Розрахунок зарплати</h1>
-  <label class="toggle-label">
-    <span class="switch">
-      <input type="checkbox" id="toggleNovachky">
-      <span class="slider round"></span>
-    </span>
-    Включити тарифы для новачків
-  </label>
 
-  <div id="hoursContainer" style="display:none;">
-    <label>🕒 Робочі години (46.72 грн/год):</label>
-    <div class="input-with-sum">
-      <input type="number" id="hours" value="">
-      <span class="input-sum" id="sum-hours">0 грн</span>
-    </div>
-  </div>
+  <label>🕒 Відпрацьовано годин:</label>
+  <input type="number" id="hours" value="">
 
-  <label id="labelDs">📦 Збирання в ДС (1.34 грн):</label>
-  <div class="input-with-sum">
-    <input type="number" id="ds" value="">
-    <span class="input-sum" id="sum-ds">0 грн</span>
-  </div>
+  <label>📊 Фактична результативність:</label>
+  <input type="number" id="performance" value="">
 
-  <label id="labelTz">🛒 Збирання в ТЗ (2.69 грн):</label>
-  <div class="input-with-sum">
-    <input type="number" id="tz" value="">
-    <span class="input-sum" id="sum-tz">0 грн</span>
-  </div>
+  <div class="results-box">
+  <div class="result" id="salaryGross">💰 Зарплата за години: 0 грн</div>
+  <div class="result" id="bonusStart">🎯 Стартовий бонус: 0 грн</div>
+  <div class="result" id="bonusExtra">🚀 Бонус за перевиконання: 0 грн</div>
+  <div class="result" id="totalGross"> </div>
+  <div class="result" id="totalNet">💳 Після податку 22%: 0 грн</div>
+</div>
 
-  <label id="labelMove">🔁 Переміщення товарів з ТЗ (3.32 грн):</label>
-  <div class="input-with-sum">
-    <input type="number" id="move" value="">
-    <span class="input-sum" id="sum-move">0 грн</span>
-  </div>
-
-  <label id="labelPlace">📥 Розміщення товарів у ДС (1.53 грн):</label>
-  <div class="input-with-sum">
-    <input type="number" id="place" value="">
-    <span class="input-sum" id="sum-place">0 грн</span>
-  </div>
-
-  <label id="labelWeight">⚖️ Вага розміщення (0.14 грн):</label>
-  <div class="input-with-sum">
-    <input type="number" id="weight" value="">
-    <span class="input-sum" id="sum-weight">0 грн</span>
-  </div>
-
-  <label id="labelPack">🎁 Пакування замовлення (0.27 грн):</label>
-  <div class="input-with-sum">
-    <input type="number" id="pack" value="">
-    <span class="input-sum" id="sum-pack">0 грн</span>
-  </div>
-
-  <div class="result" id="total">Всього: 0 грн</div>
   <div class="buttons">
-    <button class="calc-btn" id="reset">🧹 Очистити все</button>
-    <button class="calc-btn" id="share">📤 Поділитись у Telegram</button>
+    <button class="calc-btn" id="reset">🧹 Очистити</button>
     <button class="calc-btn" id="back">⬅️ Повернутись у меню</button>
   </div>
 </div>
@@ -307,7 +410,7 @@ input:checked + .slider:before { transform: translateX(24px); }
   </div>
 </div>
 
-<div class="footer">Version 2.1 © 2025 Стоцький В.В.</div>
+<div class="footer">Version 2.2 © 2025 Стоцький В.В.</div>
 
 <script>
 const menu=document.getElementById('menu');
@@ -336,80 +439,52 @@ document.getElementById('backQR').onclick=()=>{
   updates.classList.remove('hidden');
 };
 
-const baseRates={ds:1.34,tz:2.69,move:3.32,place:1.53,weight:0.14,pack:0.27};
-const newRates={ds:0.67,tz:1.34,move:1.66,place:0.76,weight:0.07,pack:0.14};
-let rates={...baseRates};
-const hourlyRate=46.72;
 
-const fields=['ds','tz','move','place','weight','pack','hours'];
-const sums={};
-fields.forEach(f=>sums[f]=document.getElementById('sum-'+f));
+const hourlyRate=133.50;
+const target=99;
 
-const get=(id)=>document.getElementById(id);
-const ds=get('ds'),tz=get('tz'),move=get('move'),place=get('place'),weight=get('weight'),pack=get('pack'),hours=get('hours');
-const total=get('total'),toggle=get('toggleNovachky'),hoursContainer=get('hoursContainer');
-const labels={ds:get('labelDs'),tz:get('labelTz'),move:get('labelMove'),place:get('labelPlace'),weight:get('labelWeight'),pack:get('labelPack')};
+function updateCalc(){
+ const hours=+document.getElementById('hours').value||0;
+ const perf=+document.getElementById('performance').value||0;
 
-function updateTotal(){
-  const vals={ds:+ds.value||0,tz:+tz.value||0,move:+move.value||0,place:+place.value||0,weight:+weight.value||0,pack:+pack.value||0,hours:+hours.value||0};
-  if(!pack.dataset.manual){ 
-    vals.pack=vals.ds+vals.tz; 
-    if(vals.pack>0){ pack.value=vals.pack; } 
-    else if(!pack.dataset.manual) { pack.value=''; }
-  }
-  const sumVals={
-    ds:vals.ds*rates.ds, tz:vals.tz*rates.tz, move:vals.move*rates.move,
-    place:vals.place*rates.place, weight:vals.weight*rates.weight, pack:vals.pack*rates.pack,
-    hours:vals.hours*hourlyRate
-  };
-  let totalSum=0;
-  for(let k in sumVals){sums[k].textContent=sumVals[k].toFixed(2)+' грн'; totalSum+=sumVals[k];}
-  total.textContent='Всього: '+totalSum.toFixed(2)+' грн';
+ const salary=hours*hourlyRate;
+
+ let startBonus=0;
+ if(perf>=target){
+   startBonus=target*hours*0.25;
+ }
+
+ let rate=0;
+ if(perf>=200) rate=1.6;
+ else if(perf>=150) rate=1.4;
+ else if(perf>=120) rate=1.0;
+ else if(perf>=99) rate=0.6;
+
+ let extraBonus=0;
+ if(perf>target){
+   extraBonus=(perf-target)*hours*rate;
+ }
+
+ const gross=salary+startBonus+extraBonus;
+ const net=gross*0.78;
+
+ document.getElementById('salaryGross').textContent='💰 Зарплата за години: '+(salary*0.78).toFixed(2)+' грн';
+ document.getElementById('bonusStart').textContent='🎯 Стартовий бонус: '+(startBonus*0.78).toFixed(2)+' грн';
+ document.getElementById('bonusExtra').textContent='🚀 Бонус за перевиконання: '+(extraBonus*0.78).toFixed(2)+' грн';
+ document.getElementById('totalGross').innerHTML=
+'<div style="font-size:.8rem;opacity:.7;letter-spacing:1px;">ВСЬОГО ДО ВИПЛАТИ</div>'+
+'<div style="font-size:1.8rem;font-weight:800;margin-top:6px;">'+
+net.toFixed(2)+' грн</div>';
+ document.getElementById('totalNet').textContent='💳 Після податку 22%: '+net.toFixed(2)+' грн';
 }
 
-fields.forEach(f=>{
-  const el=get(f);
-  el.oninput=()=>{ if(f==='pack'){pack.dataset.manual='1';} updateTotal(); };
-  el.onfocus=()=>{ if(el.value==='0') el.value=''; };
-});
+document.getElementById('hours').oninput=updateCalc;
+document.getElementById('performance').oninput=updateCalc;
 
-toggle.onchange=()=>{
-  if(toggle.checked){
-    hoursContainer.style.display='block';
-    rates={...newRates};
-    labels.ds.textContent=`📦 Збирання в ДС (${newRates.ds} грн):`;
-    labels.tz.textContent=`🛒 Збирання в ТЗ (${newRates.tz} грн):`;
-    labels.move.textContent=`🔁 Переміщення товарів (${newRates.move} грн):`;
-    labels.place.textContent=`📥 Розміщення у ДС (${newRates.place} грн):`;
-    labels.weight.textContent=`⚖️ Вага розміщення (${newRates.weight} грн):`;
-    labels.pack.textContent=`🎁 Пакування (${newRates.pack} грн):`;
-  } else {
-    hoursContainer.style.display='none';
-    hours.value='';
-    rates={...baseRates};
-    labels.ds.textContent=`📦 Збирання в ДС (${baseRates.ds} грн):`;
-    labels.tz.textContent=`🛒 Збирання в ТЗ (${baseRates.tz} грн):`;
-    labels.move.textContent=`🔁 Переміщення товарів (${baseRates.move} грн):`;
-    labels.place.textContent=`📥 Розміщення у ДС (${baseRates.place} грн):`;
-    labels.weight.textContent=`⚖️ Вага розміщення (${baseRates.weight} грн):`;
-    labels.pack.textContent=`🎁 Пакування (${baseRates.pack} грн):`;
-  }
-  updateTotal();
-};
-
-get('reset').onclick=()=>{
-  fields.forEach(f=>{
-    get(f).value='';
-    delete pack.dataset.manual;
-  });
-  updateTotal();
-};
-
-get('share').onclick=()=>{
-  const d=new Date();
-  const date=`${d.getDate().toString().padStart(2,'0')}.${(d.getMonth()+1).toString().padStart(2,'0')}.${d.getFullYear()}`;
-  const txt=`Мій заробіток (${date}) — ${total.textContent.split(': ')[1]}\nПеревір свій результат тут: https://perevershnik.github.io/zp/`;
-  window.open(`https://t.me/share/url?url=&text=${encodeURIComponent(txt)}`,'_blank');
+document.getElementById('reset').onclick=()=>{
+ document.getElementById('hours').value='';
+ document.getElementById('performance').value='';
+ updateCalc();
 };
 
 const qrData={};
@@ -1023,7 +1098,7 @@ fillSelect();
 searchCell.oninput=e=>{ e.target.value=e.target.value.replace(/[^0-9\-]/g,''); fillSelect(e.target.value); };
 get('clearSearch').onclick=()=>{ searchCell.value=''; fillSelect(); searchCell.focus(); };
 cellSelect.onchange=()=>{ const qrC=get('qrContainer'); qrC.innerHTML=''; const v=cellSelect.value;
-  if(v){ const data=qrData[v]||""; if(!data){ let p=document.createElement('p'); p.textContent='🔔 Для цієї комірки значення ще не задано.'; p.style.color='rgba(0,0,0,0.6)'; qrC.appendChild(p);} else new QRCode(qrC,{text:data,width:200,height:200}); }};
+  if(v){ const data=qrData[v]||""; if(!data){ let p=document.createElement('p'); p.textContent='🔔 Для цієї комірки значення ще не задано.'; p.style.color='rgba(0,0,0,0.6)'; qrC.appendChild(p);} else new QRCode(qrC,{text:data,width:200,height:200,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.H}); }};
 updateTotal();
 </script>
 
@@ -1098,6 +1173,8 @@ document.addEventListener('DOMContentLoaded', () => {
         text: uuid,
         width: size,
         height: size,
+        colorDark:"#000000",
+        colorLight:"#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
     } catch (e) {
