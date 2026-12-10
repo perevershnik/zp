@@ -1,4 +1,4 @@
-/* Milka Emoji for zp2
+/* Milka Emoji for zp
    Usage: :milka:
    Files: milka.js + milka.png in repository root
 */
